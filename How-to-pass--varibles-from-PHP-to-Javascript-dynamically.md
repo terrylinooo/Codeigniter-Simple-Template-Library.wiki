@@ -18,6 +18,12 @@ class Demo extends CI_Controller
 
         $js_text_footer = $this->load->view('footer_javascript', $data, true);
         $this->layout->add_js_rawtext($js_text, 'footer');
+
+        $body_data['content'] = 'This is an example';
+
+        $this->load->view('header.php');
+        $this->load->view('body.php', $body_data);
+        $this->load->view('footer.php');
     }
 }
  ```
@@ -25,9 +31,25 @@ class Demo extends CI_Controller
 ## In View
 File path: `application/view/footer_javascript.php`
 
- ```html
+ ```javascript
 var d = new Date();
 d.setTime(d.getTime()+(7*24*60*60*1000));
 var expires = "expires="+d.toUTCString();
 document.cookie = "<?= $cookie_name ?>=<?= $cookie_value ?>;domain=.<?= $cookie_domain ?>;"+expires;
+ ```
+-------------------------
+## Output result:
+ ```html
+
+...................... ignore content ...................
+<script>
+
+var d = new Date();
+d.setTime(d.getTime()+(7*24*60*60*1000));
+var expires = "expires="+d.toUTCString();
+document.cookie = "democookie=test;domain=.example.org;"+expires;
+
+</script>
+</body>
+</html>
  ```
