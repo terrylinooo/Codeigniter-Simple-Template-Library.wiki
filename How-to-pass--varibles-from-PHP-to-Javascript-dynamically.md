@@ -20,8 +20,11 @@ class Demo extends CI_Controller
         $this->layout->add_js_rawtext($js_text, 'footer');
     }
 }
+ ```
+
 ## In View
 File path: `application/view/footer_javascript.php`
+
  ```html
 var d = new Date();
 d.setTime(d.getTime()+(7*24*60*60*1000));
