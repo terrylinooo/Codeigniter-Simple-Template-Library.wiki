@@ -21,9 +21,9 @@ class Demo extends CI_Controller
 
         $body_data['content'] = 'This is an example';
 
-        $this->load->view('header.php');
-        $this->load->view('body.php', $body_data);
-        $this->load->view('footer.php');
+        $this->load->view('header');
+        $this->load->view('body', $body_data);
+        $this->load->view('footer');
     }
 }
  ```
