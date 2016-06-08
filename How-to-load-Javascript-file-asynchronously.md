@@ -1,7 +1,7 @@
 You can add 'async' to the fourth parameter.
 
 ```
-$this->layout->add_js_files(array('bootstrap.min.js', 'script.js'), base_url() . 'assets/js/', 'footer', 'async');
+$this->layout->add_js_files(array('bootstrap.min.js', 'script.js'), base_url('assets/js'), 'footer', 'async');
 ```
 Output
 ```
